@@ -1,0 +1,144 @@
+.chat-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #ffffff;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+}
+
+.chat-app__header {
+  padding: 1.5rem 2.5rem;
+  background: #003d7a;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border-bottom: 3px solid #0066cc;
+}
+
+.chat-app__logo {
+  width: 56px;
+  height: 56px;
+  background: #0066cc;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.chat-app__logo-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: white;
+}
+
+.chat-app__header-content {
+  flex: 1;
+}
+
+.chat-app__title {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 0.3px;
+}
+
+.chat-app__subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  opacity: 0.9;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.chat-app__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem 2.5rem;
+  background: #f8f9fa;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(0, 61, 122, 0.02) 0%,
+    transparent 100%
+  );
+}
+
+.chat-app__messages::-webkit-scrollbar {
+  width: 10px;
+}
+
+.chat-app__messages::-webkit-scrollbar-track {
+  background: #e8e8e8;
+}
+
+.chat-app__messages::-webkit-scrollbar-thumb {
+  background: #0066cc;
+  border-radius: 5px;
+}
+
+.chat-app__messages::-webkit-scrollbar-thumb:hover {
+  background: #003d7a;
+}
+
+.chat-app__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #495057;
+  font-size: 1.05rem;
+  text-align: center;
+  padding: 2rem;
+  line-height: 1.6;
+}
+
+.chat-app__error {
+  padding: 1rem 1.5rem;
+  margin: 1rem 0;
+  background: #fff3cd;
+  color: #856404;
+  border-radius: 6px;
+  border-left: 4px solid #ffc107;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .chat-app {
+    height: 100vh;
+    box-shadow: none;
+  }
+
+  .chat-app__header {
+    padding: 1.25rem 1.5rem;
+    gap: 1rem;
+  }
+
+  .chat-app__logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .chat-app__logo-text {
+    font-size: 1.25rem;
+  }
+
+  .chat-app__title {
+    font-size: 1.25rem;
+  }
+
+  .chat-app__subtitle {
+    font-size: 0.8rem;
+  }
+
+  .chat-app__messages {
+    padding: 1.5rem;
+  }
+}

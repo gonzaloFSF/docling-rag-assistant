@@ -1,0 +1,29 @@
+
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: api
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?Set OPENAI_API_KEY in your shell or a .env file beside this compose file.}
+      RUN_PIPELINE_ON_START: ${RUN_PIPELINE_ON_START:-true}
+      RESET_INDEX_ON_START: ${RESET_INDEX_ON_START:-false}
+    volumes:
+      - conversion_artifacts:/app/src/pipeline/conversion/artifacts
+      - milvus_database:/app/src/pipeline/rag/artifacts
+
+  gateway:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: gateway
+    depends_on:
+      - api
+    ports:
+      - "8000:80"
+
+volumes:
+  conversion_artifacts:
+  milvus_database:

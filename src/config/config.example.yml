@@ -1,0 +1,42 @@
+# Example configuration. Copy values into src/config/config.yml for local runs.
+# Do not commit secrets; use environment variables (OPENAI_API_KEY).
+
+COMMON:
+  LOGGING:
+    NAME: "docling_rag_assistant"
+    LEVEL: "INFO"
+    VERBOSE: false
+
+PIPELINE:
+  CONVERSION:
+    ARTIFACTS: "src/pipeline/conversion/artifacts"
+    SOURCES:
+      - "data/samples/raspberrypi.pdf"
+      - "data/samples/rds-gsg.pdf"
+    MODEL_API_URL: "https://api.openai.com/v1/chat/completions"
+    MODEL_NAME: "gpt-4o-mini"
+    MAX_TOKENS: 512
+    TEMPERATURE: 0.01
+    PROMPT: "Give a concise description of the image."
+    PICTURE_AREA_THRESHOLD: 0.1
+    CONCURRENCY: 1
+  RAG:
+    EMBEDDINGS_MODEL_PATH: "ibm-granite/granite-embedding-278m-multilingual"
+    DB_URI: "src/pipeline/rag/artifacts/vectorstore.db"
+    RESET_INDEX: true
+    INDEX_TYPE: "AUTOINDEX"
+    AUTO_ID: true
+    ENABLE_DYNAMIC_FIELD: true
+    SOURCES:
+      - "src/pipeline/conversion/artifacts/raspberrypi.json"
+      - "src/pipeline/conversion/artifacts/rds-gsg.json"
+  CHAT:
+    LLM_OFFLINE: false
+    LLM_BASE_URL: "https://api.openai.com/v1"
+    LLM_MODEL_NAME: "gpt-4o-mini"
+    LLM_MODEL_PATH: ""
+    LLM_TEMPERATURE: 0.7
+    LLM_N_CTX: 4096
+    LLM_N_THREADS: 8
+    LLM_PORT: 1234
+    MAX_CONTEXT_CHARS: 12000

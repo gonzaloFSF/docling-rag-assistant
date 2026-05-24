@@ -1,0 +1,16 @@
+fpdf2
+fastapi
+docling
+uvicorn
+dynaconf
+sentence-transformers
+langchain==1.0.5
+langchain-core==1.0.4
+langchain-community==0.4.1
+langchain-huggingface==1.0.1
+langchain-milvus==0.2.2
+langchain-openai==1.0.2
+langchain-text-splitters==1.0.0
+llama-cpp-python[server]==0.1.65
+pymilvus==2.6.3
+milvus-lite==2.5.1

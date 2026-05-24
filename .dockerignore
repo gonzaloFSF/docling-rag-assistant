@@ -1,0 +1,21 @@
+# Build context exclusions (Compose uses repo root).
+
+.git
+.idea
+.vscode
+**/__pycache__
+*.py[cod]
+.venv/
+venv/
+
+node_modules/
+frontend/dist
+frontend/node_modules
+
+.env
+.env.*
+
+**/artifacts/*
+
+
+*.log
